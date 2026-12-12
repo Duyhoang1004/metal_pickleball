@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Metal Pickleball · 3 sân pickleball có mái che tại Nam Ban, Lâm Hà",
+    "description": "Metal Pickleball có 3 sân pickleball dưới mái thép giữa vườn cây xanh Nam Ban, Lâm Hà, Lâm Đồng. Đậu xe miễn phí, phòng tắm, phòng thay đồ. Đặt sân qua điện thoại hoặc Zalo 0987 267 699."
+  },
+  "a11y": {
+    "skip": "Bỏ qua, đến nội dung chính",
+    "mainNav": "Điều hướng chính",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "quickContact": "Liên hệ nhanh",
+    "language": "Ngôn ngữ",
+    "courtDiagram": "Sơ đồ vạch kẻ sân pickleball",
+    "playVideo": "Phát video khu vệ sinh và phòng tắm",
+    "closeLightbox": "Đóng ảnh",
+    "prevImage": "Ảnh trước",
+    "nextImage": "Ảnh sau",
+    "openImage": "Phóng to ảnh"
+  },
+  "nav": {
+    "about": "Giới thiệu",
+    "courts": "Sân",
+    "amenities": "Tiện ích",
+    "gallery": "Hình ảnh",
+    "contact": "Liên hệ",
+    "cta": "Liên hệ đặt sân"
+  },
+  "topbar": {
+    "location": "Nam Ban, Lâm Hà, Lâm Đồng",
+    "zalo": "Zalo",
+    "fanpage": "Fanpage"
+  },
+  "hero": {
+    "title": "Pickleball dưới mái thép",
+    "lead": "Ba sân pickleball mới giữa vườn cây xanh Nam Ban. Rủ bạn ghé chơi, đặt sân chỉ cần một cuộc gọi.",
+    "primary": "Liên hệ đặt sân",
+    "secondary": "Xem sân",
+    "imageAlt": "Người chơi trên sân pickleball tím in chữ METAL"
+  },
+  "stats": [
+    { "label": "Số sân", "value": "3 sân" },
+    { "label": "Mái che", "value": "Toàn bộ" },
+    { "label": "Khai trương", "value": "2026" },
+    { "label": "Đậu xe", "value": "Miễn phí" }
+  ],
+  "about": {
+    "title": "Một mái nhà cho pickleball",
+    "body": "Metal Pickleball mở cửa năm 2026 ở Nam Ban, Lâm Hà. Ba sân nằm gọn dưới một mái thép lớn, xung quanh là vườn cây và đồi xanh. Cái mái ấy cũng chính là hình bạn thấy trên logo của sân.",
+    "newTitle": "Lần đầu cầm vợt?",
+    "newBody": "Pickleball dễ làm quen hơn bạn nghĩ: sân nhỏ, bóng nhẹ, chơi đôi hay đánh đơn đều vui. Chưa chơi bao giờ thì cứ gọi trước, hỏi gì cũng được.",
+    "imageAlt": "Nhà thi đấu mái thép của Metal Pickleball giữa vườn cây"
+  },
+  "courts": {
+    "title": "3 sân, một mái che",
+    "body": "Mặt sân màu tím in chữ METAL, vạch kẻ trắng rõ nét, phía trên là mái thép có tấm lấy sáng.",
+    "imageAlt1": "Lưới và chữ METAL trên vùng sân tím",
+    "imageAlt2": "Sân số 2 với khung thép và tường gạch"
+  },
+  "amenities": {
+    "title": "Tiện ích tại sân",
+    "items": [
+      { "name": "Đậu xe miễn phí", "desc": "Bãi ô tô ngay trước nhà thi đấu" },
+      { "name": "Nhà vệ sinh", "desc": "Ngay trong khu sân" },
+      { "name": "Phòng thay đồ", "desc": "Thay đồ trước và sau trận" },
+      { "name": "Phòng tắm", "desc": "Tắm rửa sau khi chơi" },
+      { "name": "Nước uống, căng tin", "desc": "Đồ uống tại căng tin" },
+      { "name": "Bán bóng", "desc": "Mua bóng pickleball tại sân" },
+      { "name": "Wifi", "desc": "Có wifi tại sân" },
+      { "name": "Ghế chờ", "desc": "Băng ghế dọc các sân" }
+    ],
+    "videoLabel": "Xem video",
+    "seatingAlt": "Ghế chờ cạnh sân với tường rọ đá"
+  },
+  "gallery": {
+    "title": "Hình ảnh",
+    "hint": "Bấm để phóng to",
+    "hintMobile": "Vuốt ngang",
+    "images": {
+      "metalCourt": "Chữ METAL trên mặt sân tím",
+      "courtsOverview": "Toàn cảnh các sân dưới mái thép",
+      "kitchen": "Hai vùng sân tím nhìn từ trên xuống",
+      "parking": "Bãi đậu xe miễn phí trước nhà thi đấu",
+      "garden": "Lối đi giữa vườn cây trong khuôn viên",
+      "building": "Nhà thi đấu mái thép",
+      "net": "Lưới và chữ METAL trên vùng sân tím",
+      "court2": "Sân số 2",
+      "seating": "Ghế chờ cạnh sân",
+      "hero": "Người chơi trên sân"
+    }
+  },
+  "booking": {
+    "title": "Hướng dẫn đặt sân",
+    "steps": [
+      { "title": "Gọi hoặc nhắn Zalo", "body": "hoặc nhắn tin qua Fanpage" },
+      { "title": "Chọn giờ và sân", "body": "Báo giờ bạn muốn chơi, Metal kiểm tra sân trống và báo giá ngay." },
+      { "title": "Đến chơi", "body": "Tới nơi là đậu xe ngay trước nhà thi đấu, miễn phí." }
+    ],
+    "faqTitle": "Câu hỏi thường gặp",
+    "faq": [
+      { "q": "Sân mở cửa lúc mấy giờ?", "a": "Giờ mở cửa đang được cập nhật. Gọi 0987 267 699 để hỏi giờ trống." },
+      { "q": "Giá thuê sân bao nhiêu?", "a": "Gọi hoặc nhắn Zalo 0987 267 699 để được báo giá." },
+      { "q": "Chưa chơi bao giờ có đến được không?", "a": "Được chứ. Gọi trước 0987 267 699 để giữ sân và hỏi thêm." },
+      { "q": "Có chỗ đậu xe không?", "a": "Có, miễn phí, ngay trước sân." },
+      { "q": "Có phòng tắm, thay đồ không?", "a": "Có, kèm nhà vệ sinh." },
+      { "q": "Sân có bán bóng không?", "a": "Có, bạn mua bóng ngay tại sân." }
+    ]
+  },
+  "contact": {
+    "title": "Ghé Metal Pickleball",
+    "address": "Địa chỉ",
+    "hours": "Giờ mở cửa",
+    "hoursPending": "Đang cập nhật",
+    "zalo": "Zalo",
+    "zaloLink": "Nhắn Zalo cho Metal",
+    "email": "Email",
+    "parking": "Đậu xe",
+    "parkingValue": "Miễn phí",
+    "call": "Gọi ngay",
+    "messageZalo": "Nhắn Zalo",
+    "fanpage": "Fanpage",
+    "directions": "Chỉ đường",
+    "sendEmail": "Gửi email",
+    "mapTitle": "Bản đồ đường đến Metal Pickleball"
+  },
+  "footer": {
+    "rights": "© 2026 Metal Pickleball"
+  },
+  "mobileBar": {
+    "call": "Gọi",
+    "zalo": "Zalo",
+    "directions": "Chỉ đường"
+  }
+}

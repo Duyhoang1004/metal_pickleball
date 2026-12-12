@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* Hệ màu lấy từ logo Metal Pickleball (xem design-research/06 và 08). */
+@theme {
+  --color-ink: #141414;
+  --color-body: #3a3a42;
+  --color-muted: #55555f;
+  --color-brand: #4c498c;
+  --color-brand-dark: #3d3a73;
+  --color-brand-line: #8587be;
+  --color-on-brand: #e4e4f0;
+  --color-concrete: #ecece8;
+  --color-footer-text: #b4b4be;
+  --color-footer-muted: #8a8a94;
+
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Tiêu đề: Saira đậm, hẹp. Line-height ≥ 1 để không cắt dấu tiếng Việt. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  /* Nhãn nhỏ dạng chữ kỹ thuật. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1376px;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-inline: 1.5rem;
+    font-weight: 600;
+  }
+
+  /*
+   * Nút "lún xuống": bóng đổ cứng màu đen lệch về góc dưới phải.
+   * Rê chuột: nút trượt theo bóng như đang bị ấn. Bấm: lún hẳn, bóng biến mất.
+   * Dùng cho nút đứng riêng (.btn, .press).
+   */
+  .btn,
+  .press {
+    --press-depth: 4px;
+    box-shadow: var(--press-depth) var(--press-depth) 0 0 var(--color-ink);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  @media (hover: hover) {
+    .btn:hover,
+    .press:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 0 var(--color-ink);
+    }
+  }
+  .btn:active,
+  .press:active {
+    transform: translate(var(--press-depth), var(--press-depth));
+    box-shadow: 0 0 0 0 var(--color-ink);
+    transition-duration: 60ms;
+  }
+
+  /*
+   * Ô bấm nằm sát nhau trong lưới (menu, nút liên hệ, thanh liên hệ mobile):
+   * không có chỗ cho bóng ngoài, nên lún VÀO TRONG bằng bóng đổ bên trong
+   * và chữ dịch xuống theo.
+   */
+  .press-cell {
+    transition:
+      box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .press-cell > .press-label {
+    display: inline-block;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .press-cell:hover {
+      box-shadow: inset 4px 4px 0 0 rgb(20 20 20 / 0.85);
+    }
+    .press-cell:hover > .press-label {
+      transform: translate(2px, 2px);
+    }
+  }
+  .press-cell:active {
+    box-shadow: inset 6px 6px 0 0 var(--color-ink);
+    transition-duration: 60ms;
+  }
+  .press-cell:active > .press-label {
+    transform: translate(3px, 3px);
+  }
+
+  .btn-primary {
+    background: var(--color-brand);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+  }
+  .btn-outline {
+    border: 1.5px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/*
+ * Hiện dần khi cuộn tới. Chỉ phần tử nằm dưới màn hình lúc tải trang mới
+ * bị ẩn tạm (lớp .reveal-pending do RevealOnScroll gắn), nên không có
+ * chớp nháy ở phần đầu trang và nội dung vẫn hiện đủ nếu JavaScript lỗi.
+ */
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal] {
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+
+/* Thanh tiến độ cuộn dưới header (CSS scroll-driven, không cần JavaScript). */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal] {
+    transition-delay: 0s;
+  }
+  .btn,
+  .press,
+  .press-cell,
+  .press-cell > .press-label {
+    transition: none;
+  }
+}

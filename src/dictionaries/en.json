@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Metal Pickleball · 3 covered pickleball courts in Nam Ban, Lam Ha",
+    "description": "Metal Pickleball has three pickleball courts under one steel roof, surrounded by gardens in Nam Ban, Lam Ha, Lam Dong, Vietnam. Free parking, showers and changing rooms. Book by phone or Zalo: +84 987 267 699."
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "quickContact": "Quick contact",
+    "language": "Language",
+    "courtDiagram": "Pickleball court line diagram",
+    "playVideo": "Play video of the restrooms and showers",
+    "closeLightbox": "Close image",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "openImage": "Enlarge image"
+  },
+  "nav": {
+    "about": "About",
+    "courts": "Courts",
+    "amenities": "Amenities",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "cta": "Book by phone"
+  },
+  "topbar": {
+    "location": "Nam Ban, Lâm Hà, Lâm Đồng",
+    "zalo": "Zalo",
+    "fanpage": "Facebook"
+  },
+  "hero": {
+    "title": "Pickleball under a steel roof",
+    "lead": "Three new pickleball courts set among the gardens of Nam Ban. Bring your friends. Booking takes one phone call.",
+    "primary": "Book by phone",
+    "secondary": "See the courts",
+    "imageAlt": "A player on the purple METAL pickleball court"
+  },
+  "stats": [
+    { "label": "Courts", "value": "3" },
+    { "label": "Covered", "value": "All courts" },
+    { "label": "Opened", "value": "2026" },
+    { "label": "Parking", "value": "Free" }
+  ],
+  "about": {
+    "title": "A roof built for pickleball",
+    "body": "Metal Pickleball opened in 2026 in Nam Ban, Lâm Hà. Three courts sit under one big steel roof, with gardens and green hills all around. That roof is also the shape you see in our logo.",
+    "newTitle": "Never played before?",
+    "newBody": "Pickleball is easier to pick up than you think: a small court, a light ball, and it is fun in doubles or singles. Give us a call first and ask us anything.",
+    "imageAlt": "The steel-roofed Metal Pickleball hall among the gardens"
+  },
+  "courts": {
+    "title": "Three courts, one roof",
+    "body": "Purple court surfaces printed with METAL, crisp white lines, and a steel roof with skylight panels overhead.",
+    "imageAlt1": "The net and METAL lettering on the purple court",
+    "imageAlt2": "Court 2 with its steel frame and block walls"
+  },
+  "amenities": {
+    "title": "On-site amenities",
+    "items": [
+      { "name": "Free parking", "desc": "Car park right in front of the hall" },
+      { "name": "Restrooms", "desc": "Inside the court area" },
+      { "name": "Changing rooms", "desc": "Change before and after your game" },
+      { "name": "Showers", "desc": "Freshen up after you play" },
+      { "name": "Drinks & canteen", "desc": "Drinks at the canteen" },
+      { "name": "Balls for sale", "desc": "Buy pickleballs on site" },
+      { "name": "Wi-Fi", "desc": "Wi-Fi at the courts" },
+      { "name": "Seating", "desc": "Benches along the courts" }
+    ],
+    "videoLabel": "Watch video",
+    "seatingAlt": "Benches beside the court and the stone gabion wall"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "hint": "Click to enlarge",
+    "hintMobile": "Swipe",
+    "images": {
+      "metalCourt": "METAL lettering on the purple court",
+      "courtsOverview": "All courts under the steel roof",
+      "kitchen": "The two purple zones seen from above",
+      "parking": "Free parking in front of the hall",
+      "garden": "A garden path on the grounds",
+      "building": "The steel-roofed hall",
+      "net": "The net and METAL lettering on the purple court",
+      "court2": "Court 2",
+      "seating": "Benches beside the court",
+      "hero": "A player on court"
+    }
+  },
+  "booking": {
+    "title": "How to book a court",
+    "steps": [
+      { "title": "Call or message on Zalo", "body": "or message our Facebook page" },
+      { "title": "Pick a time and court", "body": "Tell us when you want to play. We check which courts are free and send you the price." },
+      { "title": "Come and play", "body": "Park for free right in front of the hall." }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      { "q": "What are your opening hours?", "a": "Opening hours are being updated. Call +84 987 267 699 to ask about free slots." },
+      { "q": "How much does a court cost?", "a": "Call or message us on Zalo at +84 987 267 699 for a price." },
+      { "q": "Can I come if I have never played?", "a": "Of course. Call +84 987 267 699 first to hold a court and ask anything." },
+      { "q": "Is there parking?", "a": "Yes, free parking right in front of the courts." },
+      { "q": "Are there showers and changing rooms?", "a": "Yes, along with restrooms." },
+      { "q": "Do you sell balls?", "a": "Yes, you can buy balls at the courts." }
+    ]
+  },
+  "contact": {
+    "title": "Visit Metal Pickleball",
+    "address": "Address",
+    "hours": "Opening hours",
+    "hoursPending": "Coming soon",
+    "zalo": "Zalo",
+    "zaloLink": "Message Metal on Zalo",
+    "email": "Email",
+    "parking": "Parking",
+    "parkingValue": "Free",
+    "call": "Call us",
+    "messageZalo": "Zalo",
+    "fanpage": "Facebook",
+    "directions": "Get directions",
+    "sendEmail": "Email us",
+    "mapTitle": "Map to Metal Pickleball"
+  },
+  "footer": {
+    "rights": "© 2026 Metal Pickleball"
+  },
+  "mobileBar": {
+    "call": "Call",
+    "zalo": "Zalo",
+    "directions": "Directions"
+  }
+}
