@@ -33,7 +33,7 @@ export function Contact({ contact, lang }: { contact: Dictionary["contact"]; lan
 
   return (
     <section id="lien-he" className="mx-auto grid max-w-[1440px] border-b border-ink lg:grid-cols-[7fr_5fr]">
-      <div data-reveal className="px-4 pb-8 pt-10 md:px-8 md:pb-[72px] md:pt-24 lg:border-r lg:border-ink">
+      <div data-reveal-group className="px-4 pb-8 pt-10 md:px-8 md:pb-[72px] md:pt-24 lg:border-r lg:border-ink">
         <h2 className="display text-[40px] md:text-[64px]">{contact.title}</h2>
         <a
           href={site.phoneHref}
@@ -67,7 +67,7 @@ export function Contact({ contact, lang }: { contact: Dictionary["contact"]; lan
         </div>
       </div>
 
-      <div className="relative min-h-[360px] bg-concrete lg:min-h-[520px]">
+      <div data-reveal="shutter" className="relative min-h-[360px] bg-concrete lg:min-h-[520px]">
         <iframe
           title={contact.mapTitle}
           src={site.mapsEmbedSrc}

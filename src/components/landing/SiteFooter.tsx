@@ -30,6 +30,7 @@ export function SiteFooter({ footer, lang, facebookLabel }: Props) {
       </div>
       <p
         aria-hidden="true"
+        data-reveal="mask"
         className="whitespace-nowrap px-3 pt-6 font-[family-name:var(--font-display)] text-[36vw] font-black leading-[0.9] tracking-[-0.02em] text-brand [font-stretch:75%] 2xl:text-[520px]"
       >
         METAL

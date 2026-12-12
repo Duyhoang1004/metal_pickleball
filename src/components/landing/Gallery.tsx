@@ -47,13 +47,13 @@ export function Gallery({ title, hint, hintMobile, images, labels }: Props) {
 
   return (
     <section id="hinh-anh" className="border-b border-ink">
-      <div data-reveal className="container-page flex items-end justify-between gap-6 pb-5 pt-10 md:pb-12 md:pt-24">
-        <h2 className="display text-[40px] md:text-[64px]">{title}</h2>
+      <div className="container-page flex items-end justify-between gap-6 pb-5 pt-10 md:pb-12 md:pt-24">
+        <h2 data-reveal="mask" className="display text-[40px] md:text-[64px]">{title}</h2>
         <span className="label hidden text-muted md:inline">{hint}</span>
         <span className="label text-muted md:hidden">{hintMobile} →</span>
       </div>
 
-      <ul data-reveal className="flex snap-x snap-mandatory gap-px overflow-x-auto border-t border-ink bg-ink md:grid md:auto-rows-[260px] md:grid-cols-4 md:overflow-visible">
+      <ul data-reveal-group="shutter" className="flex snap-x snap-mandatory gap-px overflow-x-auto border-t border-ink bg-ink md:grid md:auto-rows-[260px] md:grid-cols-4 md:overflow-visible">
         {images.map((img, i) => (
           <li
             key={img.alt}

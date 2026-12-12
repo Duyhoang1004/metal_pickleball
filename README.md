@@ -41,7 +41,14 @@ Dự án gồm hai phần:
 - Tương tác:
   - **Nút "lún xuống"**: nút có bóng đổ cứng màu đen; rê chuột thì nút trượt theo bóng như bị ấn, bấm thì lún hẳn. Các ô nút nằm sát nhau (menu, nút liên hệ, thanh liên hệ mobile) lún vào trong. Trên điện thoại chỉ lún khi chạm. Code: lớp `.btn`, `.press`, `.press-cell` trong `globals.css`.
   - **Menu tự đánh dấu** mục ứng với phần đang xem và **thanh tiến độ cuộn** màu tím dưới header (CSS scroll-driven, không cần JavaScript).
-  - **Hiện dần khi cuộn tới** (`data-reveal`, `data-reveal-group`, component `RevealOnScroll`): chỉ áp cho phần nằm dưới màn hình lúc tải trang, chạy một lần.
+  - **Chuyển cảnh khi cuộn qua từng section** (component `RevealOnScroll`, CSS trong `globals.css`), mỗi loại nội dung một kiểu:
+    - `data-reveal="mask"`: tiêu đề trồi lên từ dưới một đường cắt.
+    - `data-reveal="shutter"`: ảnh mở như cửa cuốn từ trên xuống; thêm `data-zoom` để ảnh thu từ 1.08 về 1.
+    - `data-reveal="court"`: vạch kẻ sân tự vẽ lần lượt rồi chữ METAL hiện ra.
+    - `data-reveal` (mặc định): trôi lên và rõ dần.
+    - `data-reveal-group`: các con hiện lệch nhịp 90ms; `="shutter"` cho lưới ảnh, `="inner"` cho lưới có đường kẻ đen (chỉ chữ trong ô hiện ra, nền đứng yên).
+    - Chỉ áp cho phần nằm dưới màn hình lúc tải trang và chạy một lần. Kiểu dùng `clip-path` được theo dõi qua phần tử cha, vì Chrome coi phần tử bị che kín là không giao với màn hình.
+  - **Màn mở đầu của hero** (chỉ CSS): tiêu đề trồi lên, ảnh mở cửa cuốn, chữ, nút và dải thông số hiện lệch nhịp.
   - Mọi chuyển động tắt khi người dùng bật "giảm chuyển động" (`prefers-reduced-motion`).
 - Font: **Saira** (tiêu đề), **Be Vietnam Pro** (nội dung), **JetBrains Mono** (nhãn nhỏ). Cả ba đều có bộ ký tự tiếng Việt và được tự host qua `next/font`.
 - Tài liệu nghiên cứu, wireframe và quyết định thiết kế nằm ngoài repo, trong thư mục `design-research/` của dự án.

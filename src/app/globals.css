@@ -173,20 +173,137 @@ details[open] .faq-icon {
   transform: rotate(45deg);
 }
 
-/*
- * Hiện dần khi cuộn tới. Chỉ phần tử nằm dưới màn hình lúc tải trang mới
- * bị ẩn tạm (lớp .reveal-pending do RevealOnScroll gắn), nên không có
- * chớp nháy ở phần đầu trang và nội dung vẫn hiện đủ nếu JavaScript lỗi.
- */
-[data-reveal].reveal-pending {
-  opacity: 0;
-  transform: translateY(18px);
+/* ==========================================================
+ * CHUYỂN CẢNH KHI CUỘN QUA SECTION
+ * Chỉ phần tử nằm dưới màn hình lúc tải trang mới bị ẩn tạm
+ * (lớp .reveal-pending do RevealOnScroll gắn). Nếu JavaScript lỗi,
+ * nội dung vẫn hiện đủ. Mỗi data-reveal="…" là một kiểu xuất hiện.
+ * ========================================================== */
+:root {
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
 }
+
 [data-reveal] {
   transition:
-    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+    opacity 800ms var(--ease-out-soft),
+    transform 800ms var(--ease-out-soft),
+    clip-path 1000ms var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+/* Lúc gắn trạng thái chờ: tắt transition để phần tử ẩn ngay, không chạy hiệu ứng ngược. */
+.reveal-init [data-reveal],
+.reveal-init [data-reveal] * {
+  transition: none !important;
+}
+
+/* Mặc định: trôi lên và rõ dần. */
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+/* Tiêu đề: chữ trồi lên từ dưới một đường cắt. Biên âm chừa chỗ cho dấu tiếng Việt. */
+[data-reveal="mask"] {
+  clip-path: inset(-0.45em -0.2em -0.45em -0.2em);
+  transition-duration: 900ms;
+}
+[data-reveal="mask"].reveal-pending {
+  opacity: 1;
+  clip-path: inset(-0.45em -0.2em 100% -0.2em);
+  transform: translate3d(0, 0.4em, 0);
+}
+
+/* Ảnh: mở như cửa cuốn từ trên xuống; data-zoom thì ảnh bên trong thu từ 1.08 về 1. */
+[data-reveal="shutter"] {
+  clip-path: inset(0 0 0 0);
+}
+[data-reveal="shutter"].reveal-pending {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+[data-reveal="shutter"][data-zoom] img {
+  transition: transform 1400ms var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+[data-reveal="shutter"][data-zoom].reveal-pending img {
+  transform: scale(1.08);
+}
+
+/* Sơ đồ sân: các vạch kẻ tự vẽ lần lượt, rồi chữ METAL hiện ra. */
+[data-reveal="court"].reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="court"] .court-line-x,
+[data-reveal="court"] .court-line-y,
+[data-reveal="court"] .court-frame {
+  transition: transform 900ms var(--ease-shutter), opacity 600ms ease;
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="court"] .court-line-x {
+  transform-origin: 0 50%;
+}
+[data-reveal="court"] .court-line-y {
+  transform-origin: 50% 0;
+}
+[data-reveal="court"].reveal-pending .court-line-x {
+  transform: scaleX(0);
+}
+[data-reveal="court"].reveal-pending .court-line-y {
+  transform: scaleY(0);
+}
+[data-reveal="court"].reveal-pending .court-frame {
+  opacity: 0;
+}
+[data-reveal="court"] .court-word {
+  transition: opacity 700ms ease;
+  transition-delay: 900ms;
+}
+[data-reveal="court"].reveal-pending .court-word {
+  opacity: 0;
+}
+
+/* ==========================================================
+ * MÀN MỞ ĐẦU CỦA HERO (chỉ CSS, chạy một lần khi tải trang)
+ * ========================================================== */
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+@keyframes intro-mask {
+  from {
+    clip-path: inset(-0.45em -0.2em 100% -0.2em);
+    transform: translate3d(0, 0.4em, 0);
+  }
+  to {
+    clip-path: inset(-0.45em -0.2em -0.45em -0.2em);
+  }
+}
+@keyframes intro-shutter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.intro-up {
+  animation: intro-up 800ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+.intro-mask {
+  animation: intro-mask 900ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+.intro-shutter {
+  animation: intro-shutter 1100ms var(--ease-shutter) both;
+  animation-delay: var(--d, 0ms);
 }
 
 /* Thanh tiến độ cuộn dưới header (CSS scroll-driven, không cần JavaScript). */
@@ -207,12 +324,23 @@ details[open] .faq-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal].reveal-pending {
+  [data-reveal].reveal-pending,
+  [data-reveal].reveal-pending img,
+  [data-reveal].reveal-pending .court-line-x,
+  [data-reveal].reveal-pending .court-line-y,
+  [data-reveal].reveal-pending .court-frame,
+  [data-reveal].reveal-pending .court-word {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
   [data-reveal] {
     transition-delay: 0s;
+  }
+  .intro-up,
+  .intro-mask,
+  .intro-shutter {
+    animation: none;
   }
   .btn,
   .press,
