@@ -1,3 +1,7 @@
+# Metal Pickleball
+
+**Đọc [`doc/LANDING_PAGE_CONTEXT.md`](doc/LANDING_PAGE_CONTEXT.md) trước khi sửa landing page**: các section và nội dung, tông màu, hiệu ứng, quy ước đã chốt, chỗ dễ vấp. Sửa giao diện hoặc nội dung xong thì cập nhật lại file đó.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
